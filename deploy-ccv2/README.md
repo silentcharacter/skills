@@ -74,6 +74,28 @@ claude
 > what's the deployment status?
 ```
 
+### 7. Screenshots
+
+Deploy `develop` to `d1` (background pipeline, NONE mode):
+
+![Deploy develop to d1 — pipeline started](./screenshots/Screenshot%202026-05-13%20at%2018.01.31.png)
+
+Build succeeded, deployment in progress:
+
+![Build succeeded — deploying to d1](./screenshots/Screenshot%202026-05-13%20at%2018.01.40.png)
+
+Deployment finished:
+
+![Deployment complete on d1](./screenshots/Screenshot%202026-05-13%20at%2018.19.19.png)
+
+Pipeline log (`tail -f` on `~/.ccv2-logs/...`):
+
+![Pipeline log — build through DEPLOYED](./screenshots/Screenshot%202026-05-13%20at%2018.38.58.png)
+
+Query which branch is deployed on an environment:
+
+![What branch is deployed on s2?](./screenshots/Screenshot%202026-05-20%20at%2018.23.18.png)
+
 ## Three deployment modes
 
 | Mode | Command | When to use |
