@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash(deploy-ccv2/scripts/*)",
+        "action": "approve"
+      }
+    ]
+  }
+}
