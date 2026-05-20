@@ -1,95 +1,95 @@
-# deploy-ccv2 — Claude Code Skill для SAP Commerce Cloud
+# deploy-ccv2 — Claude Code Skill for SAP Commerce Cloud
 
-## Быстрый старт
+## Quick start
 
-### 1. Распакуй skill
+### 1. Install the skill
 
 ```bash
-# Глобально (доступен во всех проектах):
+# Globally (available in all projects):
 mkdir -p ~/.claude/skills
 tar xzf deploy-ccv2-skill.tar.gz -C ~/.claude/skills/
 
-# Или в конкретный проект:
+# Or in a specific project:
 tar xzf deploy-ccv2-skill.tar.gz -C your-project/.claude/skills/
 ```
 
-### 2. Сделай скрипты исполняемыми
+### 2. Make scripts executable
 
 ```bash
 chmod +x ~/.claude/skills/deploy-ccv2/scripts/*.sh
 ```
 
-### 3. Настрой credentials
+### 3. Configure credentials
 
-Добавь в `~/.zshrc` (или `~/.bashrc`):
+Add to `~/.zshrc` (or `~/.bashrc`):
 
 ```bash
 export CCV2_CLIENT_ID="your-client-id"
 export CCV2_CLIENT_SECRET="your-client-secret"
 export CCV2_SUBSCRIPTION_CODE="your-subscription-code"
-export CCV2_RESOURCE="urn:sap:identity:consumer:clientid:your-portal-client-id"
+export CCV2_RESOURCE="urn:sap:identity:application:provider:name:cp-dependency"
 ```
 
-Затем `source ~/.zshrc`.
+Then run `source ~/.zshrc`.
 
-Аутентификация — OAuth2 Client Credentials flow:
+Authentication uses the OAuth2 Client Credentials flow:
 - POST `https://ycloud.accounts.ondemand.com/oauth2/token`
-- Токен получается автоматически, кэшируется на 1 час в `~/.ccv2-cache/`
+- The token is obtained automatically and cached for 1 hour in `~/.ccv2-cache/`
 
-**Где взять credentials:**
-1. https://portal.commerce.ondemand.com → твой subscription
-2. API Credentials / OAuth2 section → создай client
-3. Запиши `client_id`, `client_secret` и `resource`
+**Where to get credentials:**
+1. https://portal.commerce.ondemand.com → your subscription
+2. API Credentials / OAuth2 section → create a client
+3. Save `client_id`, `client_secret`, and `resource`
 
-**Subscription Code** виден в URL портала (`/subscription/XXXXXXXXXX/...`)
+**Subscription Code** appears in the portal URL (`/subscription/XXXXXXXXXX/...`)
 
-**Несколько клиентов:** сделай alias'ы для переключения:
+**Multiple clients:** use aliases to switch:
 ```bash
 alias ccv2-client-a='export CCV2_CLIENT_ID="id-a" CCV2_CLIENT_SECRET="secret-a" CCV2_SUBSCRIPTION_CODE="sub-a" CCV2_RESOURCE="resource-a"'
 alias ccv2-client-b='export CCV2_CLIENT_ID="id-b" CCV2_CLIENT_SECRET="secret-b" CCV2_SUBSCRIPTION_CODE="sub-b" CCV2_RESOURCE="resource-b"'
 ```
 
-### 4. Настрой auto-approve
+### 4. Configure auto-approve
 
 ```bash
 cp ~/.claude/skills/deploy-ccv2/hooks.json your-project/.claude/hooks.json
 ```
 
-### 5. Проверь зависимости
+### 5. Check dependencies
 
 ```bash
-jq --version   # если нет: brew install jq
+jq --version   # if missing: brew install jq
 curl --version
 ```
 
-### 6. Используй
+### 6. Use it
 
 ```
 cd your-sap-project
 claude
 
 > /deploy-ccv2
-> задеплой develop на d1
-> покажи последние билды
-> какой статус деплоя?
+> deploy develop to d1
+> show the latest builds
+> what's the deployment status?
 ```
 
-## Три режима деплоя
+## Three deployment modes
 
-| Режим | Команда | Когда использовать |
+| Mode | Command | When to use |
 |---|---|---|
-| **Background (nohup)** | `bg-pipeline.sh` | По умолчанию. Можно закрыть крышку. |
-| **Cloud Routine** | API trigger | Ноутбук вообще не нужен. |
-| **Foreground** | `full-pipeline.sh` | Хочешь видеть прогресс в реальном времени. |
+| **Background (nohup)** | `bg-pipeline.sh` | Default. You can close the laptop lid. |
+| **Cloud Routine** | API trigger | Laptop not needed at all. |
+| **Foreground** | `full-pipeline.sh` | When you want to see progress in real time. |
 
-## Cloud Routines (полностью автономный деплой)
+## Cloud Routines (fully autonomous deploy)
 
-Настрой routine на https://claude.ai/code/routines для деплоя
-без участия ноутбука. Подробности — в SKILL.md, секция "Cloud Routines".
+Set up a routine at https://claude.ai/code/routines for deploys
+without your laptop. Details are in SKILL.md, section "Cloud Routines".
 
-Быстрый alias для вызова:
+Quick alias to trigger it:
 ```bash
-# Добавь в ~/.zshrc
+# Add to ~/.zshrc
 ccv2-deploy() {
   local branch="${1:?Usage: ccv2-deploy <branch> <env> [mode]}"
   local env="${2:?Usage: ccv2-deploy <branch> <env> [mode]}"
